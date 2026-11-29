@@ -29,7 +29,7 @@ footer{text-align:center;color:#7b847f;font-size:13px;padding:20px 16px 90px}
 .bg{position:fixed;inset:0;z-index:-1;background:#0b0d0c url(1-robot.jpg) center 42%/auto 78% no-repeat;opacity:.9;-webkit-mask-image:radial-gradient(ellipse 55% 52% at 50% 46%,#000 35%,transparent 90%);mask-image:radial-gradient(ellipse 55% 52% at 50% 46%,#000 35%,transparent 90%);pointer-events:none}
 .hero{padding-top:52vh}h1,.hero p{text-shadow:0 2px 12px #000,0 0 3px #000}
 h2{text-shadow:0 2px 10px #000}
-</style></head><body>
+.pz{text-align:right}.pz select,.pz input{display:block;width:100%;margin:0 0 10px;padding:13px;border-radius:12px;background:#000a;color:#f3f3f0;border:1px solid #ffffff33;font-size:16px;font-family:inherit}.pz select:disabled,.pz input:disabled{opacity:.45}.pz .ri{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;margin:8px 0;border-radius:12px;background:#ffffff12;border:1px solid #ffffff1c}.pz .ri b{color:var(--y);font-size:21px}.pz .ri small{color:#b9bfbb;font-size:14px}.pz .pn{font-size:13px;color:#b9bfbb;margin:10px 0 12px;text-align:center}.pz .wa{display:block;text-align:center}.pz .em{padding:10px;color:#b9bfbb;text-align:center}</style></head><body>
 <div class="bg"></div><header><img src="2-logo.png" alt="SMART"><a class="btn wa" style="padding:8px 14px;font-size:15px" href="https://wa.me/201276767993">واتساب</a></header>
 <div class="hero">
 <h1>صيانة موبايلك <span>على أصولها</span></h1>
@@ -44,7 +44,7 @@ h2{text-shadow:0 2px 10px #000}
 <div class="card"><i></i><b>سوفت وير</b></div>
 <div class="card"><i></i><b>فك FRP</b></div>
 </div></section>
-<section id="prices"><h2>اعرف السعر</h2><div class="price"><b style="font-size:19px">اختار الماركة والموديل والقطعة</b><p>هيظهرلك سعر الصيانة على طول</p><a class="btn y" href="#">شوف الأسعار</a></div></section>
+<section id="prices"><h2>اعرف السعر</h2><div class="price pz"><select id="pb" aria-label="الماركة"><option value="">١. اختار الماركة</option></select><input id="pq" placeholder="٢. اكتب الموديل (مثال: A52)" autocomplete="off" disabled><select id="pm" aria-label="الموديل" disabled><option value="">اختار الموديل</option></select><select id="pp" aria-label="القطعة" disabled><option value="">٣. اختار القطعة</option></select><div id="pr"></div><p class="pn">الأسعار تقريبية، والسعر النهائي بيتأكد عند الفحص.</p><a class="btn wa" style="padding:10px 16px;font-size:15px" href="https://wa.me/201276767993">اسأل على واتساب</a></div></section>
 <section><h2>فروعنا</h2>
 <div class="br"><b>فرع Stars</b><br><small>تقاطع شارع جمال عبد الناصر مع اسكندر ابراهيم - ميامى - اسكندريه</small><br><a class="btn y" style="padding:8px 16px;font-size:15px;margin-top:8px" href="https://maps.apple/p/~3~95ZXT6Bz7HE">افتح الخريطة</a></div>
 <div class="br"><b>فرع AppleHub</b><br><small>٤١ ش العيسوى الرئيسى بجوار اليكس سكان للأشعه - ميامى - اسكندريه</small><br><a class="btn y" style="padding:8px 16px;font-size:15px;margin-top:8px" href="https://maps.apple/p/7XkKj_.6tn0w8V">افتح الخريطة</a></div>
@@ -52,4 +52,11 @@ h2{text-shadow:0 2px 10px #000}
 <small style="color:#9aa39e">مواعيد الشغل من 2 الظهر</small></section>
 <footer>© SMART for Repair</footer>
 <a class="btn wa fab" href="https://wa.me/201276767993">كلمنا على واتساب</a>
-</body></html>
+<script>(function(){var D,L=0,$=function(i){return document.getElementById(i)},B=$('pb'),Q=$('pq'),M=$('pm'),P=$('pp'),R=$('pr');
+function load(c){if(D)return c();if(L)return;L=1;R.innerHTML='<div class="em">جاري التحميل...</div>';fetch('prices.json').then(function(r){return r.json()}).then(function(d){D=d;R.innerHTML='';c()}).catch(function(){L=0;R.innerHTML='<div class="em">مشكلة في التحميل، جرب تاني</div>'})}
+function fillB(){B.innerHTML='<option value="">١. اختار الماركة</option>'+Object.keys(D.b).map(function(k){return '<option>'+k+'</option>'}).join('')}
+function fillM(){var b=B.value,q=Q.value.trim().toLowerCase();if(!b){M.disabled=Q.disabled=true;return}Q.disabled=M.disabled=false;var ks=Object.keys(D.b[b]).filter(function(k){return !q||k.toLowerCase().indexOf(q)>=0});M.innerHTML='<option value="">'+(ks.length?'اختار الموديل ('+ks.length+')':'مفيش نتيجة')+'</option>'+ks.map(function(k){return '<option>'+k.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</option>'}).join('');if(ks.length==1)M.selectedIndex=1;fillP()}
+function fillP(){var b=B.value,m=M.value;R.innerHTML='';if(!m){P.disabled=true;P.innerHTML='<option value="">٣. اختار القطعة</option>';return}var o=D.b[b][m];P.disabled=false;var ids=Object.keys(o).sort(function(a,c){return a-c});P.innerHTML=ids.map(function(i){return '<option value="'+i+'">'+D.p[i]+'</option>'}).join('');show()}
+function show(){var b=B.value,m=M.value,i=P.value;if(!m||i==='')return;R.innerHTML=D.b[b][m][i].map(function(x){return '<div class="ri"><span>'+D.p[i]+(x[1]?' <small>('+x[1]+')</small>':'')+'</span><b>'+x[0]+' ج</b></div>'}).join('')}
+B.addEventListener('focus',function(){load(fillB)});B.addEventListener('touchstart',function(){load(fillB)},{passive:true});B.onchange=function(){Q.value='';fillM()};Q.oninput=fillM;M.onchange=fillP;P.onchange=show;
+var h=new IntersectionObserver(function(e){if(e[0].isIntersecting){load(fillB);h.disconnect()}},{rootMargin:'300px'});h.observe($('prices'))})()</script></body></html>
